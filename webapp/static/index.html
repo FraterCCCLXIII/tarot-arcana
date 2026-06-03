@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarot Arcana — The Duel</title>
+  <link rel="stylesheet" href="/styles.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">&#10024;</span>
+      <span class="brand-name">Tarot&nbsp;Arcana</span>
+      <span class="brand-sub">The Duel</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="cards" role="tab">Cards</button>
+      <button class="tab" data-tab="watch" role="tab">Watch a Duel</button>
+      <button class="tab" data-tab="play" role="tab">Play vs. Computer</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================ CARDS ============================ -->
+    <section id="view-cards" class="view active">
+      <div class="toolbar">
+        <input id="cardSearch" class="input" type="search" placeholder="Search cards&hellip;" />
+        <div class="filter-group" id="typeFilter">
+          <button class="chip active" data-type="all">All</button>
+          <button class="chip" data-type="Familiar">Familiars</button>
+          <button class="chip" data-type="Court">Courts</button>
+          <button class="chip" data-type="Invocation">Invocations</button>
+        </div>
+        <div class="filter-group" id="suitFilter">
+          <button class="chip active" data-suit="all">All suits</button>
+          <button class="chip" data-suit="Wands">&#128293; Wands</button>
+          <button class="chip" data-suit="Swords">&#9876;&#65039; Swords</button>
+          <button class="chip" data-suit="Cups">&#128167; Cups</button>
+          <button class="chip" data-suit="Pentacles">&#129689; Pentacles</button>
+          <button class="chip" data-suit="Major">&#10024; Major</button>
+        </div>
+      </div>
+      <div id="cardGrid" class="card-grid"></div>
+    </section>
+
+    <!-- ============================ WATCH ============================ -->
+    <section id="view-watch" class="view">
+      <div class="toolbar">
+        <label class="field">Matchup
+          <select id="watchMode" class="input">
+            <option value="skilled-skilled">Skilled vs Skilled</option>
+            <option value="skilled-naive">Skilled vs Naive</option>
+            <option value="naive-naive">Naive vs Naive</option>
+          </select>
+        </label>
+        <label class="field">Seed
+          <input id="watchSeed" class="input" type="number" placeholder="random" />
+        </label>
+        <button id="watchStart" class="btn primary">New Simulation</button>
+        <div class="playback" id="watchPlayback" hidden>
+          <button id="wStepBack" class="btn">&#9664;</button>
+          <button id="wPlay" class="btn primary">&#9654; Play</button>
+          <button id="wStepFwd" class="btn">&#9654;|</button>
+          <label class="field">Speed
+            <select id="wSpeed" class="input">
+              <option value="1400">Slow</option>
+              <option value="800" selected>Normal</option>
+              <option value="350">Fast</option>
+            </select>
+          </label>
+          <span id="wProgress" class="muted"></span>
+        </div>
+      </div>
+      <div id="watchBoard"></div>
+    </section>
+
+    <!-- ============================ PLAY ============================= -->
+    <section id="view-play" class="view">
+      <div id="playSetup" class="setup-card">
+        <h2>Begin a Duel</h2>
+        <p class="muted">You start at 20 Spirit. Bury cards as Fonts for energy, summon
+          Familiars, cast Invocations, and reduce your opponent to 0.</p>
+        <div class="setup-row">
+          <label class="field">Opponent
+            <select id="playOpponent" class="input">
+              <option value="skilled">Skilled AI</option>
+              <option value="naive">Naive AI (easy)</option>
+            </select>
+          </label>
+          <label class="field">You play
+            <select id="playSeat" class="input">
+              <option value="0">First (on the play)</option>
+              <option value="1">Second (on the draw)</option>
+            </select>
+          </label>
+        </div>
+        <button id="playStart" class="btn primary large">Start Duel</button>
+      </div>
+      <div id="playArea" hidden>
+        <div id="playBoard"></div>
+        <div id="actionPanel" class="action-panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js?v=3"></script>
+</body>
+</html>
